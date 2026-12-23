@@ -1,5 +1,5 @@
 """
-Fetch NBA moneylines and totals from Lumify (https://lumify.ai).
+Fetch NBA moneylines and totals from SettleSports, formerly Lumify (https://settlesports.com).
 
 Drop-in alternative to SbrOddsProvider when you have a Lumify API key. Returns the
 same shape expected by main.py / create_todays_games_from_odds:
@@ -14,8 +14,8 @@ same shape expected by main.py / create_todays_games_from_odds:
   }
 
 Setup:
-  1. Free instant key (no signup): https://lumify.ai/docs/ai
-  2. export LUMIFY_API_KEY=lmfy-...
+  1. Free instant key (no signup): https://settlesports.com/docs/ai
+  2. export LUMIFY_API_KEY=sset-...
   3. python3 main.py -xgb -odds=lumify
      or python3 main.py -xgb -odds=lumify:fanduel
 """
@@ -27,7 +27,7 @@ from typing import Any
 
 import requests
 
-BASE_URL = os.environ.get("LUMIFY_BASE_URL", "https://lumify.ai").rstrip("/")
+BASE_URL = os.environ.get("LUMIFY_BASE_URL", "https://settlesports.com").rstrip("/")
 
 # Map SBR-style sportsbook keys to Lumify bookmaker slugs when possible.
 BOOK_ALIASES = {
@@ -56,7 +56,7 @@ class LumifyOddsProvider:
         if not self.api_key:
             raise SystemExit(
                 "Missing LUMIFY_API_KEY. Get a free instant key at "
-                "https://lumify.ai/docs/ai and export LUMIFY_API_KEY=lmfy-..."
+                "https://settlesports.com/docs/ai and export LUMIFY_API_KEY=sset-..."
             )
         self._session = requests.Session()
         self._session.headers.update(
